@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>FullScreen</key>
+			<true/>
+			<key>IgnoreManifestScope</key>
+			<true/>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>PayPal</string>
+			<key>Precomposed</key>
+			<true/>
+			<key>PayloadDescription</key>
+			<string>Raccourci PayPal</string>
+			<key>PayloadDisplayName</key>
+			<string>PayPal</string>
+			<key>PayloadIdentifier</key>
+			<string>com.kryza.paypal.webclip</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>0356F62A-3700-4458-BB0D-67DD7826C4E6</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>URL</key>
+			<string>https://techfastwtf.github.io/https://github.com/techfastwtf/pp/</string>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>PayPal</string>
+	<key>PayloadIdentifier</key>
+	<string>com.kryza.paypal.06122F0F-38B2-4DE8-B83E-1EEB79C8FD5F</string>
+	<key>PayloadOrganization</key>
+	<string>Kryza</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>8426C703-EDDC-4E78-8390-3E69D0A52E7B</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
