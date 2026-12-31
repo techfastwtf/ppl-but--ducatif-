@@ -13,6 +13,8 @@
 			<true/>
 			<key>Label</key>
 			<string>PayPal</string>
+			<key>Icon</key>
+			<data>__ICON__</data>
 			<key>Precomposed</key>
 			<true/>
 			<key>PayloadDescription</key>
@@ -28,7 +30,7 @@
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 			<key>URL</key>
-			<string>TON-DOMAINE</string>
+			<string>https://techfastwtf.github.io/ppl-but--ducatif-/</string>
 		</dict>
 	</array>
 	<key>PayloadDisplayName</key>
