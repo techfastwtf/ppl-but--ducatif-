@@ -15,10 +15,8 @@
 			<string>PayPal</string>
 			<key>Icon</key>
 			<data>__ICON__</data>
-			<key>Precomposed</key>
-			<true/>
 			<key>PayloadDescription</key>
-			<string>Raccourci PayPal</string>
+			<string>Raccourci plein écran vers l'interface PayPal éducative.</string>
 			<key>PayloadDisplayName</key>
 			<string>PayPal</string>
 			<key>PayloadIdentifier</key>
@@ -26,9 +24,11 @@
 			<key>PayloadType</key>
 			<string>com.apple.webClip.managed</string>
 			<key>PayloadUUID</key>
-			<string>__U1__</string>
+			<string>__UUID__</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
+			<key>Precomposed</key>
+			<true/>
 			<key>URL</key>
 			<string>https://techfastwtf.github.io/ppl-but--ducatif-/</string>
 		</dict>
@@ -36,13 +36,15 @@
 	<key>PayloadDisplayName</key>
 	<string>PayPal</string>
 	<key>PayloadIdentifier</key>
-	<string>com.kryza.paypal.__U2__</string>
+	<string>com.kryza.paypal.profile</string>
 	<key>PayloadOrganization</key>
 	<string>Kryza</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>__U3__</string>
+	<string>__PROFILE_UUID__</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
