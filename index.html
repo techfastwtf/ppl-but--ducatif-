@@ -21,6 +21,11 @@ body{
 }
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 svg.i.s{width:17px;height:17px;stroke-width:2}
+/* splash */
+.splash{position:fixed;inset:0;z-index:80;background:#0c1791;background-image:radial-gradient(130% 90% at 50% 42%,#1826a8,#0a1375);display:grid;place-items:center;transition:opacity .45s ease}
+.splash.out{opacity:0;pointer-events:none}
+.splash svg{width:86px;height:110px;opacity:0;transform:scale(.9);animation:sIn .55s cubic-bezier(.2,.8,.2,1) .06s forwards}
+@keyframes sIn{to{opacity:1;transform:none}}
 /* app */
 .a{position:fixed;inset:0;display:flex;flex-direction:column;background:#000}
 .h{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;z-index:5}
@@ -75,7 +80,7 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 14px 20
 .pr .ch{color:#4c5661;display:grid;place-items:center}
 .av{width:56px;height:56px;border-radius:50%;background:#1c2530 center/cover no-repeat;display:grid;place-items:center;font-size:20px;font-weight:700}
 .pc{display:flex;align-items:center;gap:14px;padding:16px;background:#1b1c1f;border-radius:16px;margin-bottom:12px}
-.ft{font-size:10.5px;line-height:1.6;color:#5f6a76;text-align:center;padding:12px 18px 4px}
+.ft{font-size:11px;line-height:1.6;color:#5f6a76;text-align:center;padding:14px 18px 6px;letter-spacing:.2px}
 /* send */
 .sw2{display:flex;flex-direction:column;min-height:100%}
 .amtzone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 0 14px}
@@ -136,6 +141,13 @@ nav{display:flex;align-items:center;gap:9px;padding:8px 12px calc(8px + env(safe
 </head>
 <body>
 
+<div class="splash" id="spl">
+  <svg viewBox="0 0 72 92" aria-hidden="true">
+    <g fill="#8fa2ea" fill-rule="evenodd"><path d="M2 2h26a20 20 0 0 1 0 40H15v32H2zM13 13h13a8 8 0 0 1 0 18h-13z"/></g>
+    <g fill="#eef2ff" fill-rule="evenodd" transform="translate(21 18) skewX(-8)"><path d="M2 2h26a20 20 0 0 1 0 40H15v32H2zM13 13h13a8 8 0 0 1 0 18h-13z"/></g>
+  </svg>
+</div>
+
 <div class="ptr" id="ptr"><div class="sp" id="sp"></div></div>
 
 <div class="a">
@@ -154,11 +166,7 @@ nav{display:flex;align-items:center;gap:9px;padding:8px 12px calc(8px + env(safe
     <b data-v="p">Paramètres</b>
   </div>
   <main id="m"></main>
-  <footer class="ft">
-    Clone non officiel de l'interface PayPal — projet personnel à but éducatif.<br>
-    <b>Non affilié à PayPal.</b> Code écrit à la main, aucune donnée collectée.<br>
-    PayPal est une marque de PayPal, Inc.
-  </footer>
+  <footer class="ft">PayPal</footer>
   <nav>
     <div class="nv" id="nv">
       <div class="o" data-v="h"><svg class="i s" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4"/></svg>Moi</div>
@@ -483,6 +491,18 @@ function sheetAdmin() {
   };
   $("#areset").onclick = () => { S = clone(DEF); save(); closeSheet(); go("h"); toast("Réinitialisé"); };
 }
+
+/* écran de lancement */
+const spl = $("#spl");
+let splDone = false;
+function endSplash() {
+  if (splDone || !spl) return;
+  splDone = true;
+  spl.classList.add("out");
+  setTimeout(() => spl.remove(), 520);
+}
+setTimeout(endSplash, 1400);
+spl.addEventListener("click", endSplash);
 
 let vt = 0, vto;
 
