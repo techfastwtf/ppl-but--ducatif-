@@ -1,22 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profil PayPal</title>
+</head>
+<body style="margin:0;padding:20px;font:16px/1.45 -apple-system,system-ui,sans-serif;background:#0b1020;color:#e8ecf5">
 
-<h1>Profil PayPal</h1>
-<p class="sub">Icône officielle aplatie sur fond blanc, 180×180, UUID neuf à chaque génération.</p>
+<style>
+.card{background:#141b2e;border:1px solid #222c46;border-radius:14px;padding:16px;margin:0 0 14px}
+button{width:100%;padding:16px;border:0;border-radius:12px;font-size:17px;font-weight:600;background:#0070e0;color:#fff;margin-top:8px;font-family:inherit}
+button.sec{background:#222c46;color:#cfd8ea;font-size:15px;font-weight:500;padding:12px}
+button:disabled{opacity:.45}
+#cv{display:none}
+</style>
 
-<div class="card">
-  <div class="preview">
-    <img id="pv" alt="aperçu de l'icône">
-    <div style="flex:1">
-      <div id="log">Préparation de l'icône…</div>
-    </div>
-  </div>
-  <canvas id="cv"></canvas>
+<h1 style="font-size:20px;margin:0 0 6px">Profil PayPal</h1>
+<p style="margin:0 0 16px;color:#8b96ad;font-size:14px">Icône PayPal aplatie sur fond blanc, 180×180, UUID neuf à chaque génération.</p>
+
+<div class="card" style="display:flex;align-items:center;gap:14px">
+  <img id="pv" alt="aperçu" width="76" height="76" style="width:76px;height:76px;border-radius:17px;background:#fff;border:1px solid #2a3450;flex:none">
+  <div id="log" style="font:12px/1.5 ui-monospace,monospace;color:#8b96ad;white-space:pre-wrap">Préparation de l'icône…</div>
+  <canvas id="cv" width="180" height="180"></canvas>
 </div>
 
 <div class="card">
-  <button id="gen" disabled="">Générer PayPal.mobileconfig</button>
+  <button id="gen" disabled>Générer PayPal.mobileconfig</button>
   <button class="sec" id="pick">Choisir une autre image</button>
-  <input type="file" id="file" accept="image/*" hidden="">
+  <input type="file" id="file" accept="image/*" hidden>
 </div>
 
+<script>
+(function () {
+  var SIZE = 180;
+  var cv = document.getElementById('cv');
+  var pv = document.getElementById('pv');
+  var log = document.getElementById('log');
+  var gen = document.getElementById('gen');
+  var iconB64 = null;
 
+  var TPL = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n' +
+'<plist version="1.0">\n' +
+'<dict>\n' +
+'\t<key>PayloadContent</key>\n' +
+'\t<array>\n' +
+'\t\t<dict>\n' +
+'\t\t\t<key>FullScreen</key><true/>\n' +
+'\t\t\t<key>IgnoreManifestScope</key><true/>\n' +
+'\t\t\t<key>IsRemovable</key><true/>\n' +
+'\t\t\t<key>Label</key><string>PayPal</string>\n' +
+'\t\t\t<key>Icon</key><data>__ICON__</data>\n' +
+'\t\t\t<key>PayloadDescription</key><string>Raccourci plein écran vers l\'interface PayPal éducative.</string>\n' +
+'\t\t\t<key>PayloadDisplayName</key><string>PayPal</string>\n' +
+'\t\t\t<key>PayloadIdentifier</key><string>com.kryza.paypal.webclip</string>\n' +
+'\t\t\t<key>PayloadType</key><string>com.apple.webClip.managed</string>\n' +
+'\t\t\t<key>PayloadUUID</key><string>__UUID__</string>\n' +
+'\t\t\t<key>PayloadVersion</key><integer>1</integer>\n' +
+'\t\t\t<key>Precomposed</key><true/>\n' +
+'\t\t\t<key>URL</key><string>https://techfastwtf.github.io/ppl-but--ducatif-/</string>\n' +
+'\t\t</dict>\n' +
+'\t</array>\n' +
+'\t<key>PayloadDisplayName</key><string>PayPal</string>\n' +
+'\t<key>PayloadIdentifier</key><string>com.kryza.paypal.profile</string>\n' +
+'\t<key>PayloadOrganization</key><string>Kryza</string>\n' +
+'\t<key>PayloadRemovalDisallowed</key><false/>\n' +
+'\t<key>PayloadType</key><string>Configuration</string>\n' +
+'\t<key>PayloadUUID</key><string>__PROFILE_UUID__</string>\n' +
+'\t<key>PayloadVersion</key><integer>1</integer>\n' +
+'</dict>\n' +
+'</plist>';
 
+  function say(m, c) { log.textContent = m; log.style.color = c || '#8b96ad'; }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID().toUpperCase();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (ch) {
+      var r = Math.random() * 16 | 0;
+      return (ch === 'x' ? r : (r & 3 | 8)).toString(16);
+    }).toUpperCase();
+  }
+
+  function finish() {
+    var data = cv.toDataURL('image/png').split(',')[1];
+    if (data.indexOf('iVBORw0KGgo') !== 0) { say('PNG invalide.', '#ff6b6b'); return; }
+    iconB64 = data;
+    pv.src = cv.toDataURL('image/png');
+    gen.disabled = false;
+    say('Icône prête : PNG 180×180 sur fond blanc, ' + Math.round(data.length / 1365) + ' Ko.', '#3ecf8e');
+  }
+
+  function drawLogo() {
+    cv.width = cv.height = SIZE;
+    var c = cv.getContext('2d');
+    c.fillStyle = '#fff';
+    c.fillRect(0, 0, SIZE, SIZE);
+    c.scale(1.5, 1.5);
+    c.translate(10, 6);
+    c.transform(1, 0, -0.16, 1, 0, 0);
+    var d = 'M0 0h24a19 19 0 0 1 0 38h-13v24h-11zM11 11h12a8 8 0 0 1 0 16h-12z';
+    function glyph(x, y, fill) {
+      c.save();
+      c.translate(x, y);
+      var p = new Path2D(d);
+      c.lineWidth = 6;
+      c.strokeStyle = '#fff';
+      c.fillStyle = fill;
+      c.stroke(p);
+      c.fill(p, 'evenodd');
+      c.restore();
+    }
+    glyph(18, 14, '#003087');
+    glyph(38, 40, '#009cde');
+    finish();
+  }
+
+  function drawImage(src) {
+    var im = new Image();
+    im.onload = function () {
+      cv.width = cv.height = SIZE;
+      var c = cv.getContext('2d');
+      c.fillStyle = '#fff';
+      c.fillRect(0, 0, SIZE, SIZE);
+      var s = Math.min(im.width || SIZE, im.height || SIZE);
+      c.drawImage(im, ((im.width || SIZE) - s) / 2, ((im.height || SIZE) - s) / 2, s, s, 0, 0, SIZE, SIZE);
+      finish();
+    };
+    im.onerror = function () { say('Image illisible.', '#ff6b6b'); };
+    im.src = src;
+  }
+
+  document.getElementById('pick').onclick = function () { document.getElementById('file').click(); };
+  document.getElementById('file').onchange = function (e) {
+    var f = e.target.files[0];
+    if (f) drawImage(URL.createObjectURL(f));
+  };
+
+  gen.onclick = function () {
+    if (!iconB64) return;
+    var u1 = uuid(), u2 = uuid();
+    var plist = TPL.replace('__ICON__', iconB64).replace('__UUID__', u1).replace('__PROFILE_UUID__', u2);
+    var url = URL.createObjectURL(new Blob([plist], { type: 'application/x-apple-aspen-config' }));
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'PayPal.mobileconfig';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+    say('Généré (UUID ' + u1 + ').\nOuvre le fichier depuis Téléchargements → Réglages → Installer.', '#3ecf8e');
+  };
+
+  try {
+    drawLogo();
+  } catch (err) {
+    say('Canvas indisponible : ' + err.message, '#ff6b6b');
+  }
+})();
+</script>
+</body>
+</html>
