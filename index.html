@@ -11,6 +11,7 @@
 <title>PayPal</title>
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-startup-image" href="splash.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -22,10 +23,10 @@ body{
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 svg.i.s{width:17px;height:17px;stroke-width:2}
 /* splash */
-.splash{position:fixed;inset:0;z-index:80;background:#0c1791;background-image:radial-gradient(130% 90% at 50% 42%,#1826a8,#0a1375);display:grid;place-items:center;transition:opacity .45s ease}
+.splash{position:fixed;inset:0;z-index:80;background:#0c1791;overflow:hidden;transition:opacity .45s ease}
 .splash.out{opacity:0;pointer-events:none}
-.splash svg{width:86px;height:110px;opacity:0;transform:scale(.9);animation:sIn .55s cubic-bezier(.2,.8,.2,1) .06s forwards}
-@keyframes sIn{to{opacity:1;transform:none}}
+.splash img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.04);animation:zIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes zIn{to{transform:none}}
 /* app */
 .a{position:fixed;inset:0;display:flex;flex-direction:column;background:#000}
 .h{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;z-index:5}
@@ -141,12 +142,7 @@ nav{display:flex;align-items:center;gap:9px;padding:8px 12px calc(8px + env(safe
 </head>
 <body>
 
-<div class="splash" id="spl">
-  <svg viewBox="0 0 72 92" aria-hidden="true">
-    <g fill="#8fa2ea" fill-rule="evenodd"><path d="M2 2h26a20 20 0 0 1 0 40H15v32H2zM13 13h13a8 8 0 0 1 0 18h-13z"/></g>
-    <g fill="#eef2ff" fill-rule="evenodd" transform="translate(21 18) skewX(-8)"><path d="M2 2h26a20 20 0 0 1 0 40H15v32H2zM13 13h13a8 8 0 0 1 0 18h-13z"/></g>
-  </svg>
-</div>
+<div class="splash" id="spl"><img src="splash.png" alt=""></div>
 
 <div class="ptr" id="ptr"><div class="sp" id="sp"></div></div>
 
@@ -501,7 +497,7 @@ function endSplash() {
   spl.classList.add("out");
   setTimeout(() => spl.remove(), 520);
 }
-setTimeout(endSplash, 1400);
+setTimeout(endSplash, 1100);
 spl.addEventListener("click", endSplash);
 
 let vt = 0, vto;
