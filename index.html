@@ -21,35 +21,8 @@ body{
 }
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 svg.i.s{width:17px;height:17px;stroke-width:2}
-/* lock */
-.lk{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(52px + env(safe-area-inset-top)) 20px 0;gap:9px;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .35s;overflow:hidden}
-.lkg{position:absolute;top:0;left:0;right:0;height:46vh;background:linear-gradient(180deg,rgba(0,58,124,.9),rgba(0,34,74,.45) 52%,transparent);opacity:0;transition:opacity .45s;pointer-events:none}
-.lk.scan .lkg{opacity:1}
-.lk.ok .lkg{opacity:1;background:linear-gradient(180deg,rgba(0,132,62,.8),rgba(0,90,44,.35) 52%,transparent)}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.lk.ok .flash{animation:fl .45s ease-out}
-@keyframes fl{0%{opacity:.16}100%{opacity:0}}
-.fid{position:relative;width:46px;height:46px;display:grid;place-items:center}
-.fid>svg{width:38px;height:38px;color:#fff;stroke-width:3.6;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;transition:color .3s,filter .3s}
-.lk.scan .fid>svg{color:#9ad4ff;filter:drop-shadow(0 0 7px rgba(0,140,255,.95));animation:cBr 1.5s ease-in-out infinite}
-@keyframes cBr{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.lk.ok .fid>svg{color:#30d158;filter:drop-shadow(0 0 9px rgba(48,209,88,.85));animation:none}
-.pad .sh{transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:44px 28px}
-.lk.ok .pad .sh{transform:translateY(-5px) rotate(-18deg)}
-.badge{position:absolute;top:-7px;left:50%;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:#30d158;display:grid;place-items:center;box-shadow:0 0 0 2.5px #000,0 0 12px rgba(48,209,88,.9);transform:scale(0);opacity:0}
-.badge svg{width:10px;height:10px;stroke:#04220e;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.lk.ok .badge{opacity:1;animation:badgeIn .42s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes badgeIn{0%{transform:scale(0)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
-.lkt{font-size:14.5px;font-weight:600;transition:color .25s}
-.lk.ok .lkt{color:#30d158}
-.lks{font-size:12.5px;color:#8a93a0;min-height:17px}
-.clock{margin:auto 0;text-align:center;pointer-events:none}
-.ct{font-size:76px;font-weight:250;letter-spacing:-3px;line-height:1}
-.cd{font-size:14px;color:#c3ccd6;margin-top:4px;font-weight:500}
-body.unlocked .lk{transform:translateY(-100%);opacity:0;pointer-events:none}
 /* app */
-.a{position:fixed;inset:0;display:flex;flex-direction:column;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}
-body.unlocked .a{opacity:1;pointer-events:auto}
+.a{position:fixed;inset:0;display:flex;flex-direction:column;background:#000}
 .h{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;z-index:5}
 .bk{width:24px;display:grid;place-items:center;color:#fff;visibility:hidden;cursor:pointer}
 h1#hn{font-size:17.5px;font-weight:700;margin:0;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -161,20 +134,9 @@ nav{display:flex;align-items:center;gap:9px;padding:8px 12px calc(8px + env(safe
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
-<body class="locked">
+<body>
 
 <div class="ptr" id="ptr"><div class="sp" id="sp"></div></div>
-
-<div class="lk" id="lk">
-  <div class="lkg"></div><div class="flash"></div>
-  <div class="fid">
-    <svg class="pad" viewBox="0 0 64 64"><path class="sh" d="M21 30V19a11 11 0 0122 0v11"/><rect x="13" y="29" width="38" height="29" rx="7"/></svg>
-    <span class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-  </div>
-  <div class="lkt">Face ID</div>
-  <div class="lks" id="lks">Touchez pour déverrouiller</div>
-  <div class="clock"><div class="ct" id="ct">9:41</div><div class="cd" id="cd"></div></div>
-</div>
 
 <div class="a">
   <div class="h">
@@ -521,37 +483,6 @@ function sheetAdmin() {
   };
   $("#areset").onclick = () => { S = clone(DEF); save(); closeSheet(); go("h"); toast("Réinitialisé"); };
 }
-
-/* verrou */
-const lkEl = $("#lk"), lkS = $("#lks");
-let fidSt = "idle";
-lkEl.addEventListener("click", () => {
-  if (fidSt !== "idle") return;
-  fidSt = "scan";
-  lkEl.classList.add("scan");
-  lkS.textContent = "Vérification…";
-  setTimeout(() => {
-    fidSt = "ok";
-    lkEl.classList.remove("scan");
-    lkEl.classList.add("ok");
-    lkS.textContent = "";
-    setTimeout(() => {
-      document.body.classList.replace("locked", "unlocked");
-      setTimeout(() => {
-        lkEl.classList.remove("ok");
-        lkS.textContent = "Touchez pour déverrouiller";
-        fidSt = "idle";
-      }, 650);
-    }, 620);
-  }, 1500);
-});
-
-const paintClock = () => {
-  const d = new Date();
-  $("#ct").textContent = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  $("#cd").textContent = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-};
-paintClock(); setInterval(paintClock, 15000);
 
 let vt = 0, vto;
 
